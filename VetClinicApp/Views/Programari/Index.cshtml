@@ -1,0 +1,80 @@
+﻿@model IEnumerable<VetClinicApp.Models.Programare>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Programări</h1>
+
+<p>
+    <a asp-action="Create">Adaugă Programare</a>
+</p>
+<form asp-action="Index" method="get" class="mb-4 p-3 bg-light border rounded">
+    <div class="row align-items-end">
+        <div class="col-md-3">
+            <label class="form-label font-weight-bold">De la data:</label>
+            <input type="date" name="startDate" value="@ViewData["StartDate"]" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label font-weight-bold">Până la data:</label>
+            <input type="date" name="endDate" value="@ViewData["EndDate"]" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Filtrează</button>
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index"
+                   asp-route-sortOrder="@ViewData["DateSortParm"]"
+                   asp-route-startDate="@ViewData["StartDate"]"
+                   asp-route-endDate="@ViewData["EndDate"]">
+                    @Html.DisplayNameFor(model => model.Data)
+                </a>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Animal)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medic)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Serviciu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Diagnostic)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Data)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Diagnostic)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Animal.Nume)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Medic.Nume)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Serviciu.NumeServiciu)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

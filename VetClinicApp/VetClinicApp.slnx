@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../VetClinicApi/VetClinicApi.csproj" />
+  <Project Path="../VetClinicGrpcService/VetClinicGrpcService.csproj" Id="25528492-8d32-4fa1-8c90-c714ce274b8a" />
+  <Project Path="VetClinicApp.csproj" />
+</Solution>

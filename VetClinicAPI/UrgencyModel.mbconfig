@@ -1,0 +1,633 @@
+﻿{
+  "Scenario": "Classification",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\Ana\\Masterat\\Dezvoltarea de sisteme de Big Data\\Dataset\\urgency_dataset_vet.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "Animal_Type",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Age",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Gender",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Weight",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Appetite_Loss",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Vomiting",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Diarrhea",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Coughing",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Labored_Breathing",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Lameness",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Skin_Lesions",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Nasal_Discharge",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Eye_Discharge",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Body_Temperature",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Heart_Rate",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Urgency",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.92242781835916343,
+        "RuntimeInSeconds": 0.514,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e6 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ],
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge",
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "Urgency",
+            "InputColumnName": "Urgency",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e6": {
+            "NumberOfLeaves": 445,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.99999977667298645,
+            "NumberOfTrees": 125,
+            "SubsampleFraction": 0.99999977667298645,
+            "MaximumBinCountPerFeature": 262,
+            "FeatureFraction": 0.97072879927241351,
+            "L1Regularization": 3.5671910891034914E-10,
+            "L2Regularization": 0.4299264798277217,
+            "LabelColumnName": "Urgency",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.55872628775580924,
+        "RuntimeInSeconds": 1.732,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e5 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ],
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge",
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "Urgency",
+            "InputColumnName": "Urgency",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfTrees": 8,
+            "NumberOfLeaves": 16,
+            "FeatureFraction": 0.9877558,
+            "LabelColumnName": "Urgency",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.5398123538748667,
+        "RuntimeInSeconds": 1.523,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e5 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ],
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge",
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "Urgency",
+            "InputColumnName": "Urgency",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfTrees": 5,
+            "NumberOfLeaves": 8,
+            "FeatureFraction": 0.96679807,
+            "LabelColumnName": "Urgency",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.53475535782570616,
+        "RuntimeInSeconds": 1.414,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e5 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ],
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge",
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "Urgency",
+            "InputColumnName": "Urgency",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 0.82651854,
+            "LabelColumnName": "Urgency",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestOva",
+        "Score": 0.53081578625398662,
+        "RuntimeInSeconds": 1.374,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e5 * e11",
+          "e0": {
+            "OutputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ],
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ]
+          },
+          "e11": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "InputColumnNames": [
+              "Animal_Type",
+              "Gender",
+              "Appetite_Loss",
+              "Vomiting",
+              "Diarrhea",
+              "Coughing",
+              "Labored_Breathing",
+              "Lameness",
+              "Skin_Lesions",
+              "Nasal_Discharge",
+              "Eye_Discharge",
+              "Age",
+              "Weight",
+              "Body_Temperature",
+              "Heart_Rate"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "OutputColumnName": "Urgency",
+            "InputColumnName": "Urgency",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfTrees": 5,
+            "NumberOfLeaves": 12,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "Urgency",
+            "FeatureColumnName": "Features"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "Concatenate",
+      "e3": "MapValueToKey",
+      "e4": "FastTreeOva",
+      "e5": "FastForestOva",
+      "e6": "LightGbmMulti",
+      "e7": "LbfgsLogisticRegressionOva",
+      "e8": "LbfgsMaximumEntropyMulti",
+      "e9": "SdcaMaximumEntropyMulti",
+      "e10": "SdcaLogisticRegressionOva",
+      "e11": "MapKeyToValue"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * (e4 + e5 + e6 + e7 + e8 + e9 + e10) * e11",
+    "MetricName": "MacroAccuracy",
+    "ModelFilePath": "C:\\Ana\\Masterat\\Dezvoltarea de sisteme de Big Data\\Proiect\\VetClinicApp\\UrgencyModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "ClassificationTrainingOption",
+    "TrainingTime": 60,
+    "LabelColumn": "Urgency",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}

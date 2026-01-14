@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+option csharp_namespace = "VetClinicGrpcService";
+
+package triage;
+
+service TriageService {
+  rpc PredictUrgency (UrgencyRequest) returns (UrgencyReply);
+}
+
+message UrgencyRequest {
+  string animalType = 1;
+  float age = 2;
+  string gender = 3;
+  float weight = 4;
+
+  bool appetiteLoss = 5;
+  bool vomiting = 6;
+  bool diarrhea = 7;
+  bool coughing = 8;
+  bool laboredBreathing = 9;
+  bool lameness = 10;
+  bool skinLesions = 11;
+  bool nasalDischarge = 12;
+  bool eyeDischarge = 13;
+
+  float bodyTemperature = 14;
+  float heartRate = 15;
+}
+
+message UrgencyReply {
+  string predictedLabel = 1;
+  string message = 2;
+}

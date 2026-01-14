@@ -1,0 +1,170 @@
+﻿@model VetClinicApp.Models.UrgencyGrpcViewModel
+
+@{
+    ViewData["Title"] = "Triaj Veterinar (gRPC)";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Triaj Veterinar - Verificare Urgență (gRPC + AI)</h2>
+    
+    @if (!string.IsNullOrEmpty(Model.PredictedUrgency))
+    {
+        var alertClass = Model.PredictedUrgency == "High Risk" ? "alert-danger" :
+        (Model.PredictedUrgency == "Medium Risk" ? "alert-warning" : "alert-success");
+
+        var icon = Model.PredictedUrgency == "High Risk" ? "⚠️" :
+        (Model.PredictedUrgency == "Medium Risk" ? "⚡" : "✅");
+
+        <div class="alert @alertClass text-center p-4 mb-4 shadow-sm">
+            <h3>
+                Rezultat Triaj:
+                <strong>@Model.PredictedUrgency @icon</strong>
+            </h3>
+
+            <p>@Model.Message</p>
+        </div>
+    }
+
+    <form asp-action="Index" method="post" class="needs-validation">
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">1. Date Generale Pacient</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label>Specie</label>
+                        <select asp-for="Animal_Type" class="form-control">
+                            <option value="Dog">Câine</option>
+                            <option value="Cat">Pisică</option>
+                            <option value="Cow">Vacă</option>
+                            <option value="Horse">Cal</option>
+                            <option value="Sheep">Oaie</option>
+                            <option value="Goat">Capră</option>
+                            <option value="Pig">Porc</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Gen</label>
+                        <select asp-for="Gender" class="form-control">
+                            <option value="Male">Mascul</option>
+                            <option value="Female">Femelă</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Vârstă (ani)</label>
+                        <input asp-for="Age" class="form-control" type="number" step="0.1" required />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Greutate (kg)</label>
+                        <input asp-for="Weight" class="form-control" type="number" step="0.1" required />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Temperatură corporală (°C)</label>
+                        <input asp-for="Body_Temperature" class="form-control" type="number" step="0.1" required />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Puls (bătăi/min)</label>
+                        <input asp-for="Heart_Rate" class="form-control" type="number" required />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">2. Simptomatologie</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label>Vărsături</label>
+                        <select asp-for="Vomiting" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Diaree</label>
+                        <select asp-for="Diarrhea" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Pierderea apetitului</label>
+                        <select asp-for="Appetite_Loss" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Tuse</label>
+                        <select asp-for="Coughing" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Respirație grea</label>
+                        <select asp-for="Labored_Breathing" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Șchiopătat</label>
+                        <select asp-for="Lameness" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Leziuni piele</label>
+                        <select asp-for="Skin_Lesions" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Secreții nazale</label>
+                        <select asp-for="Nasal_Discharge" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Secreții oculare</label>
+                        <select asp-for="Eye_Discharge" class="form-control">
+                            <option value="false">Nu</option>
+                            <option value="true">Da</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                Calculează Urgența (gRPC)
+            </button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                Înapoi la Home
+            </a>
+        </div>
+    </form>
+</div>
