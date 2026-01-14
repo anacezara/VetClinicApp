@@ -13,5 +13,7 @@ namespace VetClinicApp.Data
         public DbSet<Medic> Medic { get; set; } = default!;
         public DbSet<Serviciu> Serviciu { get; set; } = default!;
         public DbSet<Programare> Programare { get; set; } = default!;
+        public DbSet<PredictionHistory> PredictionHistories { get; set; } = default!;
+
     }
 }

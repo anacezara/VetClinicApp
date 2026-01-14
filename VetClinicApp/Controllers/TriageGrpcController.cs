@@ -1,16 +1,19 @@
 ﻿using Grpc.Net.Client;
 using Microsoft.AspNetCore.Mvc;
-using VetClinicGrpcService;
+using VetClinicApp.Data;
 using VetClinicApp.Models;  
+using VetClinicGrpcService;
 
 namespace VetClinicApp.Controllers
 {
     public class TriageGrpcController : Controller
     {
         private readonly GrpcChannel _channel;
+        private readonly VetClinicContext _context;
 
-        public TriageGrpcController()
+        public TriageGrpcController(VetClinicContext context)
         {
+            _context = context;
             _channel = GrpcChannel.ForAddress("https://localhost:7209");
         }
 
@@ -54,7 +57,20 @@ namespace VetClinicApp.Controllers
             model.PredictedUrgency = reply.PredictedLabel;
             model.Message = reply.Message;
 
+            _context.PredictionHistories.Add(new PredictionHistory
+            {
+                AnimalType = model.Animal_Type,
+                Age = (int)model.Age,
+                Gender = model.Gender,
+                PredictedUrgency = model.PredictedUrgency,
+                Source = "gRPC",
+                CreatedAt = DateTime.Now
+            });
+
+            _context.SaveChanges();
+
             return View(model);
+
         }
     }
 }

@@ -57,17 +57,17 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Data)
             </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Animal.Nume)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Medic.Nume)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Serviciu.NumeServiciu)
+                </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Diagnostic)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Animal.Nume)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Medic.Nume)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Serviciu.NumeServiciu)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

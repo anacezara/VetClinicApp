@@ -1,0 +1,87 @@
+﻿@model IEnumerable<VetClinicApp.Models.PredictionHistory>
+
+@{
+    var total = Model.Count();
+
+    var high = Model.Count(p => p.PredictedUrgency == "High Risk");
+    var medium = Model.Count(p => p.PredictedUrgency == "Medium Risk");
+    var low = Model.Count(p => p.PredictedUrgency == "Low Risk");
+
+    int highPct = total > 0 ? (int)(high * 100.0 / total) : 0;
+    int mediumPct = total > 0 ? (int)(medium * 100.0 / total) : 0;
+    int lowPct = total > 0 ? (int)(low * 100.0 / total) : 0;
+}
+
+<h2>Dashboard predicții</h2>
+
+<p>
+    Total predicții: <strong>@Model.Count()</strong>
+</p>
+
+<div class="mb-4">
+
+    <div class="mb-2">
+        <strong>High Risk:</strong> @high
+        <div class="progress">
+            <div class="progress-bar bg-danger"
+                 role="progressbar"
+                 style="width:@highPct%">
+                @highPct%
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <strong>Medium Risk:</strong> @medium
+        <div class="progress">
+            <div class="progress-bar bg-warning text-dark"
+                 role="progressbar"
+                 style="width:@mediumPct%">
+                @mediumPct%
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <strong>Low Risk:</strong> @low
+        <div class="progress">
+            <div class="progress-bar bg-success"
+                 role="progressbar"
+                 style="width:@lowPct%">
+                @lowPct%
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<table class="table table-sm table-striped">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Specie</th>
+            <th>Vârstă</th>
+            <th>Gen</th>
+            <th>Urgență</th>
+            <th>Sursă</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            var cls =
+            p.PredictedUrgency == "High Risk" ? "table-danger" :
+            p.PredictedUrgency == "Medium Risk" ? "table-warning" :
+            "table-success";
+
+            <tr class="@cls">
+                <td>@p.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@p.AnimalType</td>
+                <td>@p.Age</td>
+                <td>@p.Gender</td>
+                <td>@p.PredictedUrgency</td>
+                <td>@p.Source</td>
+            </tr>
+        }
+    </tbody>
+</table>

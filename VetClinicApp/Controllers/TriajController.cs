@@ -1,15 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using VetClinicApp.Services;
+using VetClinicApp.Data;
 using VetClinicApp.Models;
+using VetClinicApp.Services;
 
 namespace VetClinicApp.Controllers
 {
     public class TriajController : Controller
     {
         private readonly IUrgencyService _urgencyService;
+        private readonly VetClinicContext _context;
 
-        public TriajController(IUrgencyService urgencyService)
+
+        public TriajController(IUrgencyService urgencyService, VetClinicContext context)
         {
+            _context = context;
             _urgencyService = urgencyService;
         }
 
@@ -49,6 +53,19 @@ namespace VetClinicApp.Controllers
             var prediction = await _urgencyService.PredictUrgencyAsync(apiInput);
 
             model.Urgency = prediction;
+
+            _context.PredictionHistories.Add(new PredictionHistory
+            {
+                AnimalType = model.Animal_Type,
+                Age = (int)model.Age,
+                Gender = model.Gender,
+                PredictedUrgency = model.Urgency,
+                Source = "REST",
+                CreatedAt = DateTime.Now
+            });
+
+            await _context.SaveChangesAsync();
+
             return View(model);
         }
     }
